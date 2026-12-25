@@ -16,6 +16,9 @@ Core Hospital Management module providing:
 - Role-based security groups (Hospital User and Hospital Manager)
     """,
     'depends': ['base', 'web'],
+    'external_dependencies': {
+        'python': ['langgraph', 'langchain_google_genai', 'dotenv', 'pydantic'],
+    },
     'data': [
         'security/security.xml',
         'security/ir.model.access.csv',
@@ -24,6 +27,7 @@ Core Hospital Management module providing:
         'views/patient_views.xml',
         'views/doctor_views.xml',
         'views/appointment_views.xml',
+        'views/ai_assistant_views.xml',
         'views/hospital_menus.xml',
     ],
     'installable': True,

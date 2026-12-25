@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_hospital_ai_assistant_form" model="ir.ui.view">
+        <field name="name">hospital.ai.assistant.form</field>
+        <field name="model">hospital.ai.assistant</field>
+        <field name="arch" type="xml">
+            <form string="AI Assistant" create="false" delete="false">
+                <header>
+                    <button name="action_ask_assistant"
+                            string="Ask Assistant"
+                            type="object"
+                            class="btn-primary"/>
+                    <button name="action_clear"
+                            string="Clear"
+                            type="object"
+                            class="btn-secondary"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,answered,error"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1>Hospital AI Assistant</h1>
+                        <p class="text-muted">
+                            Read-only assistant powered by LangGraph and Gemini. Answers are
+                            retrieved through approved Odoo ORM tools. Patient phone numbers,
+                            email addresses, and clinical notes are excluded by default.
+                        </p>
+                    </div>
+
+                    <div class="alert alert-danger" role="alert" invisible="not error_message">
+                        <field name="error_message" nolabel="1" readonly="1"/>
+                    </div>
+
+                    <group string="Ask a Question">
+                        <field name="question"
+                               nolabel="1"
+                               placeholder="Example: How many patients are registered in our hospital?"/>
+                    </group>
+
+                    <group string="Assistant Answer" invisible="not answer">
+                        <field name="answer" nolabel="1" readonly="1"/>
+                    </group>
+
+                    <group string="Response Details" invisible="state == 'draft'">
+                        <group>
+                            <field name="model_name" readonly="1"/>
+                        </group>
+                        <group>
+                            <field name="asked_at" readonly="1"/>
+                        </group>
+                    </group>
+
+                    <group string="Example Questions">
+                        <div class="text-muted">
+                            <ul>
+                                <li>How many patients are registered?</li>
+                                <li>Find patient PAT0002.</li>
+                                <li>How many patients have high priority?</li>
+                                <li>How many doctors work in Cardiology?</li>
+                                <li>Which doctors specialize in Interventional Cardiology?</li>
+                                <li>How many departments are available?</li>
+                                <li>Give me the appointment statistics.</li>
+                                <li>Find appointments for the Dermatology department.</li>
+                                <li>How many appointments are completed?</li>
+                            </ul>
+                        </div>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_hospital_ai_assistant" model="ir.actions.act_window">
+        <field name="name">AI Assistant</field>
+        <field name="res_model">hospital.ai.assistant</field>
+        <field name="view_mode">form</field>
+        <field name="target">current</field>
+    </record>
+</odoo>

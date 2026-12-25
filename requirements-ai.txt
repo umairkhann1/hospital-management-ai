@@ -1,0 +1,8 @@
+# Optional Python dependencies for the Hospital Management AI Assistant.
+# Install ONLY inside the Odoo virtual environment:
+#   /home/umair/odoo-19.0/.venv/bin/pip install -r requirements-ai.txt
+langgraph>=0.3.0
+langchain-core>=0.3.0
+langchain-google-genai>=2.0.0
+python-dotenv>=1.0.0
+pydantic>=2.0.0

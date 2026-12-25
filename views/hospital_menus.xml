@@ -28,4 +28,11 @@
               parent="menu_hospital_root"
               action="action_hospital_appointment"
               sequence="40"/>
+
+    <menuitem id="menu_hospital_ai_assistant"
+              name="AI Assistant"
+              parent="menu_hospital_root"
+              action="action_hospital_ai_assistant"
+              groups="hospital_management.group_hospital_user"
+              sequence="50"/>
 </odoo>
